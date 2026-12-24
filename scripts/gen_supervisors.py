@@ -96,7 +96,28 @@ def initials(name):
 
 
 REQUIRED = ("name", "slug", "unit", "university")
+TEXT_FIELDS = ("name", "slug", "group", "unit", "university", "cris_profile", "photo", "keywords",
+               "lab_website", "photo_position")
+LIST_FIELDS = ("expertise", "projects", "techniques", "funding", "publications", "web_pages")
+OTHER_FIELDS = ("manual_edit",)
 TITLE_FIELDS = ("name", "group", "unit", "university")  # end up in <title>, <meta> and headers
+
+
+def check_fields(entry: dict, file_name: str) -> None:
+    """Raise ValueError when a field is misspelt or holds the wrong kind of value.
+
+    Without this check a misspelt optional field would be left out of the page without a word.
+    """
+    allowed = {*TEXT_FIELDS, *LIST_FIELDS, *OTHER_FIELDS}
+    unknown = sorted(str(key) for key in entry if key not in allowed)
+    if unknown:
+        raise ValueError(f"{file_name}: unknown field(s): {', '.join(unknown)}. Allowed: {', '.join(sorted(allowed))}")
+    for key in TEXT_FIELDS:
+        if not isinstance(entry.get(key), str | None):
+            raise ValueError(f"{file_name}: {key} must be text")
+    for key in LIST_FIELDS:
+        if not isinstance(entry.get(key), list | None):
+            raise ValueError(f"{file_name}: {key} must be a list, one '- item' per line")
 
 
 def load_entries(path):
@@ -113,6 +134,7 @@ def load_entries(path):
         missing = [k for k in REQUIRED if not str(s.get(k) or "").strip()]
         if missing:
             raise ValueError(f"{path.name}: missing required field(s): {', '.join(missing)}")
+        check_fields(s, path.name)
         for k in TITLE_FIELDS:
             if re.search(r'[<>"\n\r]', str(s.get(k) or "")):
                 raise ValueError(f"{path.name}: {k} must not contain <, >, \" or line breaks "

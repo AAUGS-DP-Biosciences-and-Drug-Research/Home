@@ -60,6 +60,7 @@ Existing large scripts do not justify adding more large scripts. Refactor the to
 ## Data and supervisor profiles
 
 - Keep one supervisor YAML file per supervisor.
+- The allowed fields are listed at the top of scripts/gen_supervisors.py. A misspelt field stops the build.
 - Treat slug as a permanent identifier.
 - Keep selected publications to five unless the site design is deliberately changed.
 - Profiles list publications as bare DOIs ("10.xxxx/..."), not citation text or DOI URLs. Citations are built from data/publications.json, which scripts/update_citations.py fills from Crossref; run it and commit the result whenever DOIs change. Fix registry quirks in data/citation_overrides.yaml, never by hand-editing the citation text.
@@ -93,6 +94,7 @@ Before opening or merging a PR that changes code or content, run the checks rele
 
 ~~~bash
 python scripts/test_citations.py
+python scripts/test_supervisors.py
 python scripts/gen_supervisors.py
 zensical build --strict
 python scripts/add_dates.py

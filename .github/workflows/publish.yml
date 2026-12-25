@@ -40,6 +40,9 @@ jobs:
       - name: Test citation formatting
         run: python scripts/test_citations.py
 
+      - name: Test the checks on supervisor records
+        run: python scripts/test_supervisors.py
+
       - name: Generate supervisor pages
         run: python scripts/gen_supervisors.py
 

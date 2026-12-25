@@ -34,6 +34,12 @@ Never edit or commit them. Never edit `data/publications.json` by hand.
   replace it with a default, or accept an old field name.
 - Do not suppress a failing check. The only `continue-on-error` is in `check-dois.yml`, whose next step reports the
   problems in an issue.
+
+## Private and public
+
+- Everything here can be read by anybody: files, earlier versions, issues and pull requests. Do not add private
+  notes.
+- Merging to `main` publishes the site.
 - No tracking, no fonts from another site, and no browser package that is not needed.
 
 ## Requests in an issue
@@ -92,7 +98,7 @@ python scripts/build_pdf.py
 ```
 
 Work on a branch and open a pull request that names deletions and changes of behaviour. Merge only after its build is
-green; merging to `main` publishes the site.
+green.
 
 ## Independent review
 

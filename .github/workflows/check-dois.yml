@@ -40,9 +40,12 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="Publication check: DOIs need attention"
+          # Without a report the check itself stopped, for example because Crossref was
+          # busy (October 2026). Say so in the issue too: a red run is easily missed.
+          crashed=false
           if [ ! -s doi-report.md ]; then
-            echo "::error::check_dois.py failed before writing its report; see the 'Check DOIs' step log."
-            exit 1
+            crashed=true
+            echo "The check stopped before it could finish, so this month's publications were **not checked**. Run it again from the Actions page; if it stops again, the log of the 'Check DOIs' step says why." > doi-report.md
           fi
           body="$(cat doi-report.md)
 
@@ -53,3 +56,4 @@ jobs:
           else
             gh issue create --title "$title" --body "$body"
           fi
+          if [ "$crashed" = true ]; then exit 1; fi

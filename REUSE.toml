@@ -1,0 +1,38 @@
+# Who owns each file, and how others may use it (https://reuse.software).
+# The last part that fits a file counts. `*` fits any name in one folder, `**` also goes into folders.
+# Checked by scripts/check_licences.py. The full text of each licence is in LICENSES/.
+version = 1
+
+# The code, and everything that is not named below.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Guillaume Jacquemet and contributors"
+SPDX-License-Identifier = "MIT"
+
+# The texts about the programme, and the form. How others may use them has not been decided.
+[[annotations]]
+path = ["docs/*.md", "docs/files/**"]
+SPDX-FileCopyrightText = "Doctoral Programme in Biosciences and Drug Research"
+SPDX-License-Identifier = "LicenseRef-Ask-First"
+
+# Profiles and photographs, provided for this website only (see LICENSE-CONTENT.md).
+[[annotations]]
+path = "data/supervisors/**"
+SPDX-FileCopyrightText = "The supervisor described"
+SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
+
+[[annotations]]
+path = "data/photos/**"
+SPDX-FileCopyrightText = "The photographer or the supervisor shown"
+SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
+
+# Follows the rules of the university for its logo.
+[[annotations]]
+path = "docs/assets/images/AboAkademiUniversity.png"
+SPDX-FileCopyrightText = "Åbo Akademi University"
+SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
+
+[[annotations]]
+path = "docs/assets/fonts/**"
+SPDX-FileCopyrightText = "2022 The Figtree Project Authors"
+SPDX-License-Identifier = "OFL-1.1"

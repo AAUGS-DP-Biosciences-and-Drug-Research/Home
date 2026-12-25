@@ -38,7 +38,9 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Every file has an owner and a licence
-        run: python scripts/check_licences.py
+        run: |
+          python scripts/check_shared.py
+          python scripts/check_licences.py
 
       - name: Test citation formatting
         run: python scripts/test_citations.py

@@ -9,10 +9,10 @@ path = "**"
 SPDX-FileCopyrightText = "2026 Guillaume Jacquemet and contributors"
 SPDX-License-Identifier = "MIT"
 
-# The texts about the programme, and the form. How others may use them has not been decided.
+# The texts about the programme, and the form. Who owns them and how others may use them has not been confirmed.
 [[annotations]]
-path = ["docs/*.md", "docs/files/**"]
-SPDX-FileCopyrightText = "Doctoral Programme in Biosciences and Drug Research"
+path = ["docs/*.md", "docs/llms.txt", "docs/files/**"]
+SPDX-FileCopyrightText = "Not confirmed yet"
 SPDX-License-Identifier = "LicenseRef-Ask-First"
 
 # Profiles and photographs, provided for this website only (see LICENSE-CONTENT.md).
@@ -23,7 +23,7 @@ SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
 
 [[annotations]]
 path = "data/photos/**"
-SPDX-FileCopyrightText = "The photographer or the supervisor shown"
+SPDX-FileCopyrightText = "The copyright holder, usually the photographer or the supervisor"
 SPDX-License-Identifier = "LicenseRef-All-Rights-Reserved"
 
 # Follows the rules of the university for its logo.

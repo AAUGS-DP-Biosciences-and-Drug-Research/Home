@@ -67,6 +67,7 @@ Existing large scripts do not justify adding more large scripts. Refactor the to
 - Do not invent affiliations, grants, titles, publication details, or profile claims.
 - For publication changes, run scripts/check_dois.py: it verifies the registry record, the supervisor as author, retractions and that the saved citation is current.
 - Preserve copyright information for supervisor photographs.
+- `REUSE.toml` lists who owns each file and how others may use it. For a new picture, font, dataset or copied code, add who made it and its licence there. Ask the maintainer; do not guess, and do not choose or change a licence. Check: `python scripts/check_licences.py`.
 
 ## User-facing writing
 
@@ -93,6 +94,7 @@ Write for doctoral researchers and supervisors, not for a software audience.
 Before opening or merging a PR that changes code or content, run the checks relevant to the change. For a full site change, the expected sequence is:
 
 ~~~bash
+python scripts/check_licences.py
 python scripts/test_citations.py
 python scripts/test_supervisors.py
 python scripts/gen_supervisors.py

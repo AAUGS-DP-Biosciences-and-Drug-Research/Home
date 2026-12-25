@@ -106,7 +106,7 @@ See [AGENTS.md](AGENTS.md) before changing code or generated content. The short 
 
 Custom code in this repository is MIT licensed. Supervisor photographs and profile text are not covered by that licence. Photographs are provided by the supervisors; copyright stays with the copyright holder (usually the photographer or the supervisor), and they are not licensed for reuse.
 
-See [LICENSE-CONTENT.md](LICENSE-CONTENT.md) and the website's **Licensing and image rights** page for details.
+See [LICENSE-CONTENT.md](LICENSE-CONTENT.md) and the website's **Licensing and image rights** page for details. `REUSE.toml` lists the owner and terms of each file, and `python scripts/check_licences.py` checks that no file is missing. How others may use the texts about the programme has not been decided yet, so please ask first.
 
 ### Third-party components
 
